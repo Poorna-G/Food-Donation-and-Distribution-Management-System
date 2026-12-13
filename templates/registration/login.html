@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c2d">
+<title>Sign in | FoodShare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--forest:#123c2d;--green:#21845b;--mint:#e8f5ed;--ink:#17251e;--muted:#68766f;--line:#dce7df;--page:#f4f8f5}
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;padding:24px;display:grid;place-items:center;overflow-x:hidden;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(circle at 12% 12%,#26966a20,transparent 28rem),radial-gradient(circle at 90% 88%,#123c2d18,transparent 25rem),var(--page)}
+.shell{width:min(100%,960px);min-height:580px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 70px #123c2d1f}
+.brand{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:44px;color:#fff;background:linear-gradient(145deg,#174b38,var(--forest) 68%,#0d3024)}
+.brand:before,.brand:after{position:absolute;content:"";border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.brand:before{width:390px;height:390px;right:-170px;top:-135px}.brand:after{width:300px;height:300px;right:-115px;top:-90px}
+.brand-top,.brand-copy,.brand-foot{position:relative;z-index:1}
+.brand-top{display:flex;align-items:center;gap:12px;width:max-content}
+.mark{width:52px;height:52px;display:grid;place-items:center;color:var(--forest);background:#e7f5eb;border-radius:16px;font-size:25px}
+.brand-name{display:block;margin:0;font:800 19px Manrope,sans-serif;line-height:1.2;vertical-align:middle}
+.brand-copy{margin-top:70px}.eyebrow{display:inline-flex;gap:8px;padding:8px 12px;color:#d8f4e2;background:#ffffff15;border:1px solid #ffffff25;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.brand-copy h1{max-width:390px;margin:20px 0 14px;font:800 clamp(30px,4vw,42px)/1.14 Manrope,sans-serif;letter-spacing:-1.5px}
+.brand-copy p{max-width:360px;margin:0;color:#ffffffc9;font-size:14px;line-height:1.8}
+.brand-foot{display:flex;gap:9px;align-items:center;color:#ffffffb8;font-size:12px}.brand-foot i{color:#9fe0b8;font-size:16px}
+.panel{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:56px clamp(26px,5vw,62px)}
+.heading{margin-bottom:30px}.heading .eyebrow-text{margin:0 0 9px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.heading h2{margin:0;font:800 29px Manrope,sans-serif;letter-spacing:-.8px}.heading p{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.error-msg{display:flex;gap:10px;margin:0 0 20px;padding:13px;color:#b42318;background:#fff1f0;border:1px solid #ffd5d2;border-radius:12px;font-size:13px}
+.field{margin-bottom:20px}.field label{display:block;margin-bottom:8px;color:#293a31;font-size:13px;font-weight:700}
+.input-wrap{position:relative}.input-wrap>.bi{position:absolute;top:50%;left:14px;transform:translateY(-50%);color:#819087;font-size:17px;pointer-events:none}
+.field input{width:100%;min-height:51px;padding:12px 45px 12px 42px;color:var(--ink);background:#fbfdfb;border:1px solid var(--line);border-radius:11px;outline:none;font:14px "DM Sans",sans-serif;transition:.18s}
+.field input:focus{background:#fff;border-color:#26966a;box-shadow:0 0 0 4px #26966a20}
+.toggle{position:absolute;top:50%;right:11px;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#75837a;cursor:pointer}
+.toggle:hover{color:var(--green);background:var(--mint)}
+.submit{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:5px;color:#fff;background:linear-gradient(135deg,#21845b,#174b38);border:0;border-radius:11px;box-shadow:0 8px 18px #174b382e;font:700 14px "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.submit:hover{transform:translateY(-1px);box-shadow:0 12px 24px #174b383d}.submit:disabled{opacity:.75;cursor:wait}
+.register{margin:24px 0 0;color:var(--muted);text-align:center;font-size:13px}.register a{color:var(--green);font-weight:800;text-decoration:none}.register a:hover{text-decoration:underline}
+.secure{display:flex;justify-content:center;gap:7px;margin-top:30px;color:#87948c;font-size:11px}.secure i{color:var(--green)}
+:focus-visible{outline:3px solid #26966a66;outline-offset:3px}
+@media(max-width:740px){body{padding:15px}.shell{width:min(100%,470px);min-height:0;grid-template-columns:1fr}.brand{padding:24px 26px;min-height:215px}.brand-copy{margin-top:28px}.brand-copy h1{font-size:27px;margin:12px 0 8px}.brand-copy p{font-size:13px;line-height:1.55}.brand-foot{margin-top:23px}.panel{padding:32px 27px}.heading{margin-bottom:24px}.heading h2{font-size:25px}}
+@media(max-width:360px){body{padding:8px}.brand,.panel{padding-left:19px;padding-right:19px}.brand-top{gap:10px}.brand-name{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="shell" aria-label="FoodShare sign in">
+<section class="brand" aria-label="About FoodShare">
+<div class="brand-top"><span class="mark"><i class="bi bi-recycle" aria-hidden="true"></i></span><span class="brand-name">FoodShare</span></div>
+<div class="brand-copy">
+<span class="eyebrow"><i class="bi bi-heart-fill" aria-hidden="true"></i> Food with purpose</span>
+<h1>Good food deserves a better destination.</h1>
+<p>Connect surplus food with people and communities who need it. Sign in to continue making a difference.</p>
+</div>
+<div class="brand-foot"><i class="bi bi-leaf" aria-hidden="true"></i><span>Reduce waste. Share goodness. Build a better tomorrow.</span></div>
+</section>
+<section class="panel">
+<header class="heading"><p class="eyebrow-text">Welcome back</p><h2>Sign in to your account</h2><p>Enter your account details below to access your FoodShare dashboard.</p></header>
+{% if form.errors %}
+<div class="error-msg" role="alert" aria-live="polite"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i><span>Invalid username or password. Please check your details and try again.</span></div>
+{% endif %}
+<form method="post" id="loginForm">
+{% csrf_token %}
+<div class="field"><label for="{{ form.username.id_for_label }}">Username</label><div class="input-wrap"><i class="bi bi-person" aria-hidden="true"></i>{{ form.username }}</div></div>
+<div class="field"><label for="{{ form.password.id_for_label }}">Password</label><div class="input-wrap"><i class="bi bi-lock" aria-hidden="true"></i>{{ form.password }}<button class="toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+<button type="submit" class="submit" id="loginButton"><span>Sign in</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+</form>
+<p class="register">Don't have an account? <a href="/register/">Create an account</a></p>
+<div class="secure"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Your sign-in is protected</span></div>
+</section>
+</main>
+<script>
+(function(){
+ const password=document.getElementById("id_password");
+ const toggle=document.getElementById("togglePassword");
+ const form=document.getElementById("loginForm");
+ const submit=document.getElementById("loginButton");
+ document.querySelectorAll(".field input").forEach(function(input){
+   input.autocomplete=input.type==="password"?"current-password":"username";
+   input.setAttribute("aria-required","true");
+ });
+ if(password&&toggle){toggle.addEventListener("click",function(){
+   const visible=password.type==="text";password.type=visible?"password":"text";
+   toggle.setAttribute("aria-pressed",String(!visible));
+   toggle.setAttribute("aria-label",visible?"Show password":"Hide password");
+   toggle.innerHTML=visible?'<i class="bi bi-eye" aria-hidden="true"></i>':'<i class="bi bi-eye-slash" aria-hidden="true"></i>';
+ });}
+ if(form&&submit){form.addEventListener("submit",function(){
+   if(!form.checkValidity()){form.reportValidity();return;}
+   submit.disabled=true;submit.innerHTML='<i class="bi bi-arrow-repeat" aria-hidden="true"></i><span>Signing in…</span>';
+ });}
+})();
+</script>
+</body>
+</html>

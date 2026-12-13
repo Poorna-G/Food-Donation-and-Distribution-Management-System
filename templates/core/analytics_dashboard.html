@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Analytics | Food Waste Distribution System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+<style>
+:root{--c-primary:#157347;--c-primary-dark:#0f5132;--c-primary-soft:#e7f4ec;--c-accent:#e8a317;--c-ink:#17251d;--c-muted:#5d6b63;--c-line:#dde5e0;--c-bg:#f3f6f4;--r:14px;--shadow:0 14px 36px -16px rgba(15,50,35,.3);--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--bs-primary:#157347;--bs-primary-rgb:21,115,71;--bs-link-color:#157347;--bs-link-hover-color:#0f5132;--bs-body-font-family:var(--font);--bs-body-color:#17251d}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--c-bg);color:var(--c-ink);line-height:1.55;overflow-x:hidden}
+img,canvas{max-width:100%}
+:focus-visible{outline:3px solid rgba(21,115,71,.45);outline-offset:2px}
+.app-nav{background:#fff;border-bottom:1px solid var(--c-line);position:sticky;top:0;z-index:20;padding:.6rem 0}
+.app-nav .inner{max-width:1140px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand,.navbar-brand.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--c-primary-dark)!important;text-decoration:none;font-size:1.05rem;margin:0}
+.brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c-primary);color:#fff;font-size:1.1rem;flex:none}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.who{color:var(--c-muted);font-size:.9rem;white-space:nowrap}
+.back-link{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.95rem;color:var(--c-primary);text-decoration:none;padding:.45rem .8rem;border-radius:999px}
+.back-link:hover{background:var(--c-primary-soft)}
+@media(max-width:380px){.brand-text{display:none}}
+.navbar-toggler{border-color:var(--c-line)}
+.container{max-width:1140px}
+.page{padding-top:2rem;padding-bottom:2rem}
+.page-head{margin-bottom:1.5rem}
+.page-head h1{font-size:clamp(1.5rem,3.5vw,1.9rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .25rem}
+.page-head p{color:var(--c-muted);margin:0}
+.btn{--bs-btn-border-radius:10px;font-weight:600;transition:transform .15s,box-shadow .2s,background-color .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn-primary,.btn-success{--bs-btn-bg:#157347;--bs-btn-border-color:#157347;--bs-btn-hover-bg:#0f5132;--bs-btn-hover-border-color:#0f5132;--bs-btn-active-bg:#0f5132;--bs-btn-active-border-color:#0f5132;--bs-btn-disabled-bg:#157347;--bs-btn-disabled-border-color:#157347}
+.btn-outline-primary,.btn-outline-success{--bs-btn-color:#157347;--bs-btn-border-color:#157347;--bs-btn-hover-bg:#157347;--bs-btn-hover-border-color:#157347;--bs-btn-active-bg:#157347;--bs-btn-active-border-color:#157347}
+form.d-inline+form.d-inline{margin-left:.5rem}
+.card{--bs-card-border-color:var(--c-line);--bs-card-border-radius:var(--r);box-shadow:0 1px 2px rgba(15,50,35,.05)}
+.card-lift{transition:transform .2s,box-shadow .2s}.card-lift:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.form-control,.form-select{border:1.5px solid var(--c-line);border-radius:10px;min-height:46px}
+textarea.form-control{min-height:90px}
+.form-control:focus,.form-select:focus{border-color:#157347;box-shadow:0 0 0 4px rgba(21,115,71,.15)}
+.form-label{font-weight:600;font-size:.92rem}
+.alert{border-radius:12px}
+.alert-error{--bs-alert-bg:var(--bs-danger-bg-subtle);--bs-alert-color:var(--bs-danger-text-emphasis);--bs-alert-border-color:var(--bs-danger-border-subtle)}
+.badge{border-radius:999px;font-weight:600;padding:.45em .8em;white-space:normal}
+.badge.bg-warning{color:#3f2d03!important}
+.text-warning{color:#8a5a00!important}
+.empty{text-align:center;padding:2.5rem 1rem;border:1.5px dashed var(--c-line);border-radius:var(--r);color:var(--c-muted);background:#fff}
+.empty i{font-size:2rem;display:block;color:var(--c-primary);margin-bottom:.4rem}
+details summary{cursor:pointer}
+.site-footer{margin-top:3rem;padding:1.5rem 1rem;text-align:center;color:var(--c-muted);border-top:1px solid var(--c-line);background:#fff;font-size:.9rem}
+.site-footer strong{color:var(--c-primary-dark)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.topbar{background:var(--c-primary-dark);color:#fff;padding:1.75rem 0;margin-bottom:1.75rem}
+.metric,.chart-card{height:100%}.metric .number{font-size:1.9rem;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.metric .caption{color:var(--c-muted);font-size:.88rem;font-weight:600}.chart-wrap{height:300px;position:relative}
+.section-title{font-weight:800;font-size:1.2rem;margin:1.75rem 0 .9rem}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div><h1 class="h3 mb-1"><i class="bi bi-bar-chart-fill"></i> Admin Analytics Dashboard</h1><div class="opacity-75">Food donation, hunger reports and delivery overview</div></div>
+      <div class="d-flex gap-2"><a class="btn btn-light" href="{% url 'home' %}"><i class="bi bi-house-door"></i> Home</a><a class="btn btn-outline-light" href="/admin/">Django Admin</a></div>
+    </div>
+  </header>
+  <main class="container pb-5">
+    <h2 class="section-title">Platform overview</h2>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Food donations posted</div><div class="number">{{ total_food_posts }}</div><small class="text-success">{{ available_food_posts }} currently available</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Food pickups delivered</div><div class="number">{{ delivered_pickups }}</div><small class="text-muted">of {{ total_pickups }} total pickups</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Food weight saved</div><div class="number">{{ food_kg_saved|floatformat:2 }} kg</div><small class="text-muted">Completed food donations with confirmed weight</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">People reached</div><div class="number">{{ people_reached }}</div><small class="text-muted">From completed hunger reports</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Hunger reports delivered</div><div class="number">{{ delivered_hunger_reports }}</div><small class="text-muted">of {{ total_hunger_reports }} reports</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Registered volunteers</div><div class="number">{{ volunteers }}</div><small class="text-success">{{ available_volunteers }} currently available</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Registered donors</div><div class="number">{{ donors }}</div><small class="text-muted">User accounts with donor role</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Verified organizations</div><div class="number">{{ verified_organizations }}</div><small class="text-muted">of {{ total_organizations }} registered</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="card metric"><div class="card-body"><div class="caption">Spam flags</div><div class="number">{{ spam_flags }}</div><small class="text-warning">Require careful review</small></div></div></div>
+    </div>
+
+    <h2 class="section-title">Activity trends · last 6 months</h2>
+    <div class="row g-3">
+      <div class="col-lg-8"><div class="card chart-card"><div class="card-body"><h5 class="card-title">Hunger reports and delivered pickups</h5><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div></div></div>
+      <div class="col-lg-4"><div class="card chart-card"><div class="card-body"><h5 class="card-title">Food post status</h5><div class="chart-wrap"><canvas id="foodChart"></canvas></div></div></div></div>
+      <div class="col-lg-6"><div class="card chart-card"><div class="card-body"><h5 class="card-title">Hunger report status</h5><div class="chart-wrap"><canvas id="hungerChart"></canvas></div></div></div></div>
+      <div class="col-lg-6"><div class="card chart-card"><div class="card-body"><h5 class="card-title">Requests overview</h5>
+        <div class="row text-center g-2 mt-3">
+          <div class="col-4"><div class="p-3 bg-light rounded"><div class="h3 mb-0">{{ pending_requests }}</div><small>Requested</small></div></div>
+          <div class="col-4"><div class="p-3 bg-light rounded"><div class="h3 mb-0">{{ accepted_requests }}</div><small>Accepted</small></div></div>
+          <div class="col-4"><div class="p-3 bg-light rounded"><div class="h3 mb-0">{{ rejected_requests }}</div><small>Rejected</small></div></div>
+        </div>
+        <hr><div class="d-flex justify-content-between"><span>Total requests</span><strong>{{ total_requests }}</strong></div>
+        <div class="d-flex justify-content-between mt-2"><span>Pending pickups</span><strong>{{ pending_pickups }}</strong></div>
+        <div class="d-flex justify-content-between mt-2"><span>Accepted food posts</span><strong>{{ accepted_food_posts }}</strong></div>
+      </div></div></div>
+    </div>
+    <p class="text-muted small mt-4 mb-0">Figures are calculated from records currently stored in the system. “People reached” counts people listed in hunger reports marked as delivered. Food weight includes only completed food-post deliveries with a structured kg or gram quantity; older free-text quantities are excluded rather than estimated.</p>
+  </main>
+  {{ month_labels|json_script:"month-labels" }}
+  {{ hunger_monthly|json_script:"hunger-monthly" }}
+  {{ delivery_monthly|json_script:"delivery-monthly" }}
+  {{ food_status_labels|json_script:"food-status-labels" }}
+  {{ food_status_values|json_script:"food-status-values" }}
+  {{ hunger_status_labels|json_script:"hunger-status-labels" }}
+  {{ hunger_status_values|json_script:"hunger-status-values" }}
+  <script>
+    const readData = id => JSON.parse(document.getElementById(id).textContent);
+    Chart.defaults.font.family="'Plus Jakarta Sans',system-ui,sans-serif";Chart.defaults.color='#5d6b63';
+    const monthLabels=readData('month-labels');
+    new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:monthLabels,datasets:[
+      {label:'New hunger reports',data:readData('hunger-monthly'),borderColor:'#e8a317',backgroundColor:'rgba(232,163,23,.14)',fill:true,tension:.3},
+      {label:'Delivered pickups',data:readData('delivery-monthly'),borderColor:'#157347',backgroundColor:'rgba(21,115,71,.10)',fill:true,tension:.3}
+    ]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+    new Chart(document.getElementById('foodChart'),{type:'doughnut',data:{labels:readData('food-status-labels'),datasets:[{data:readData('food-status-values'),backgroundColor:['#157347','#e8a317','#2f6f8f']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+    new Chart(document.getElementById('hungerChart'),{type:'bar',data:{labels:readData('hunger-status-labels'),datasets:[{label:'Reports',data:readData('hunger-status-values'),backgroundColor:['#e8a317','#157347','#c0392b']}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,ticks:{precision:0}}},plugins:{legend:{display:false}}}});
+  </script>
+<footer class="site-footer"><strong>Food Waste Distribution System</strong><br>Reducing food waste. Supporting communities. Saving lives.</footer>
+<script>
+document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.method||f.method.toLowerCase()!=='post')return;var b=f.querySelector('button[type=submit],button:not([type])');if(!b)return;setTimeout(function(){b.dataset.h=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Please wait…';},0)});
+window.addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('button[data-h]').forEach(function(b){b.disabled=false;b.innerHTML=b.dataset.h})});
+</script>
+</body>
+</html>

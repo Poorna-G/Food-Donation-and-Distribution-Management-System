@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a Hunger Location</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--c-primary:#157347;--c-primary-dark:#0f5132;--c-primary-soft:#e7f4ec;--c-accent:#e8a317;--c-ink:#17251d;--c-muted:#5d6b63;--c-line:#dde5e0;--c-bg:#f3f6f4;--r:14px;--shadow:0 14px 36px -16px rgba(15,50,35,.3);--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--bs-primary:#157347;--bs-primary-rgb:21,115,71;--bs-link-color:#157347;--bs-link-hover-color:#0f5132;--bs-body-font-family:var(--font);--bs-body-color:#17251d}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--c-bg);color:var(--c-ink);line-height:1.55;overflow-x:hidden}
+img,canvas{max-width:100%}
+:focus-visible{outline:3px solid rgba(21,115,71,.45);outline-offset:2px}
+.app-nav{background:#fff;border-bottom:1px solid var(--c-line);position:sticky;top:0;z-index:20;padding:.6rem 0}
+.app-nav .inner{max-width:1140px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand,.navbar-brand.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--c-primary-dark)!important;text-decoration:none;font-size:1.05rem;margin:0}
+.brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c-primary);color:#fff;font-size:1.1rem;flex:none}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.who{color:var(--c-muted);font-size:.9rem;white-space:nowrap}
+.back-link{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.95rem;color:var(--c-primary);text-decoration:none;padding:.45rem .8rem;border-radius:999px}
+.back-link:hover{background:var(--c-primary-soft)}
+@media(max-width:380px){.brand-text{display:none}}
+.navbar-toggler{border-color:var(--c-line)}
+.container{max-width:1140px}
+.page{padding-top:2rem;padding-bottom:2rem}
+.page-head{margin-bottom:1.5rem}
+.page-head h1{font-size:clamp(1.5rem,3.5vw,1.9rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .25rem}
+.page-head p{color:var(--c-muted);margin:0}
+.btn{--bs-btn-border-radius:10px;font-weight:600;transition:transform .15s,box-shadow .2s,background-color .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn-primary,.btn-success{--bs-btn-bg:#157347;--bs-btn-border-color:#157347;--bs-btn-hover-bg:#0f5132;--bs-btn-hover-border-color:#0f5132;--bs-btn-active-bg:#0f5132;--bs-btn-active-border-color:#0f5132;--bs-btn-disabled-bg:#157347;--bs-btn-disabled-border-color:#157347}
+.btn-outline-primary,.btn-outline-success{--bs-btn-color:#157347;--bs-btn-border-color:#157347;--bs-btn-hover-bg:#157347;--bs-btn-hover-border-color:#157347;--bs-btn-active-bg:#157347;--bs-btn-active-border-color:#157347}
+form.d-inline+form.d-inline{margin-left:.5rem}
+.card{--bs-card-border-color:var(--c-line);--bs-card-border-radius:var(--r);box-shadow:0 1px 2px rgba(15,50,35,.05)}
+.card-lift{transition:transform .2s,box-shadow .2s}.card-lift:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.form-control,.form-select{border:1.5px solid var(--c-line);border-radius:10px;min-height:46px}
+textarea.form-control{min-height:90px}
+.form-control:focus,.form-select:focus{border-color:#157347;box-shadow:0 0 0 4px rgba(21,115,71,.15)}
+.form-label{font-weight:600;font-size:.92rem}
+.alert{border-radius:12px}
+.alert-error{--bs-alert-bg:var(--bs-danger-bg-subtle);--bs-alert-color:var(--bs-danger-text-emphasis);--bs-alert-border-color:var(--bs-danger-border-subtle)}
+.badge{border-radius:999px;font-weight:600;padding:.45em .8em;white-space:normal}
+.badge.bg-warning{color:#3f2d03!important}
+.text-warning{color:#8a5a00!important}
+.empty{text-align:center;padding:2.5rem 1rem;border:1.5px dashed var(--c-line);border-radius:var(--r);color:var(--c-muted);background:#fff}
+.empty i{font-size:2rem;display:block;color:var(--c-primary);margin-bottom:.4rem}
+details summary{cursor:pointer}
+.site-footer{margin-top:3rem;padding:1.5rem 1rem;text-align:center;color:var(--c-muted);border-top:1px solid var(--c-line);background:#fff;font-size:.9rem}
+.site-footer strong{color:var(--c-primary-dark)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.table{--bs-table-bg:transparent}.table thead th{background:var(--c-primary-soft);color:var(--c-primary-dark);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;border-bottom:0;white-space:nowrap}
+.table td,.table th{padding:.85rem 1rem}
+.stat strong{color:var(--c-primary-dark)}
+.errorlist{list-style:none;padding:0;margin:.3rem 0 0;color:#c0392b;font-size:.85rem;font-weight:600}
+.styled-form p,.styled-form .field{margin-bottom:1.15rem}
+.styled-form label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.35rem}
+.styled-form input:not([type=checkbox]):not([type=radio]):not([type=file]),.styled-form select,.styled-form textarea,.panel input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),.panel select,.panel textarea{width:100%;min-height:46px;padding:.6rem .85rem;font:inherit;color:var(--c-ink);border:1.5px solid var(--c-line);border-radius:10px;background:#fbfcfb;transition:border-color .2s,box-shadow .2s}
+.styled-form input:focus,.styled-form select:focus,.styled-form textarea:focus,.panel input:focus,.panel select:focus,.panel textarea:focus{outline:none;background:#fff;border-color:#157347;box-shadow:0 0 0 4px rgba(21,115,71,.15)}
+.styled-form input[type=checkbox]{width:auto;min-height:0}
+.helptext,.styled-form ul:not(.errorlist){display:block;font-size:.82rem;color:var(--c-muted);margin:.35rem 0 0;padding-left:1.1rem}
+.helptext{padding-left:0}
+.form-check-input:checked{background-color:#157347;border-color:#157347}
+.form-check-input:focus{border-color:#157347;box-shadow:0 0 0 4px rgba(21,115,71,.15)}
+.hero{background:var(--c-primary-dark);color:#fff;border-radius:22px;padding:clamp(1.25rem,4vw,2rem)}
+.panel{background:#fff;border:1px solid var(--c-line);border-radius:22px;padding:clamp(1.25rem,4vw,2rem);box-shadow:var(--shadow)}
+#report-map{height:min(360px,55vh);min-height:280px;width:100%;border-radius:14px;z-index:0;background:#e8f0eb}.help{font-size:.85rem;color:var(--c-muted)}</style>
+</head>
+<body><header class="app-nav"><div class="inner">
+<a href="/" class="brand"><span class="brand-mark"><i class="bi bi-basket2-fill"></i></span><span class="brand-text">Food Waste Distribution</span></a>
+<nav class="nav-actions" aria-label="Main"><a href="/" class="back-link"><i class="bi bi-house-door"></i><span class="d-none d-sm-inline">Home</span></a>
+{% if user.is_authenticated %}<span class="who d-none d-md-inline"><i class="bi bi-person-circle"></i> {{ user.username }}</span><a href="/accounts/logout/" class="btn btn-sm btn-outline-danger">Logout</a>{% else %}<a href="/accounts/login/" class="btn btn-sm btn-outline-success">Login</a>{% endif %}</nav>
+</div></header>
+
+
+<main class="container page" style="max-width:900px">
+<section class="hero mb-4"><div class="small fw-semibold opacity-75">Community-powered food support</div><h1 class="h2 fw-bold mt-2">Report a place where food is needed</h1><p class="mb-0">Share an approximate location and the number of people who may need food. An administrator will review the report before volunteers can see it.</p></section>
+<div class="panel">
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Your name <span class="text-muted fw-normal">(optional)</span></label>{{ form.reporter_name }}{{ form.reporter_name.errors }}</div>
+<div class="col-md-6"><label class="form-label">Phone number <span class="text-muted fw-normal">(optional, private)</span></label>{{ form.reporter_phone }}{{ form.reporter_phone.errors }}<div class="help">Only administrators can view this contact detail.</div></div>
+<div class="col-12"><label class="form-label">Location / landmark *</label>{{ form.location }}{{ form.location.errors }}<div class="help">Use a public landmark or general area. Avoid publishing anyone's private home address.</div></div>
+<div class="col-12"><label class="form-label">Pin the approximate location <span class="text-muted fw-normal">(optional)</span></label><div id="report-map" role="application" aria-label="Map to select an approximate hunger report location"></div><div id="map-load-error" class="alert alert-warning py-2 mt-2 d-none">The map could not load. Check your internet connection and allow Leaflet/OpenStreetMap in your browser.</div><div class="d-flex flex-wrap justify-content-between gap-2 mt-2"><span id="coordinate-status" class="help">Click the map to place a pin. Do not pin an individual's exact home.</span><button type="button" id="clear-pin" class="btn btn-sm btn-outline-secondary">Clear pin</button></div>{{ form.latitude }}{{ form.longitude }}</div>
+<div class="col-md-6"><label class="form-label">Approximate number of people *</label>{{ form.people_count }}{{ form.people_count.errors }}</div>
+<div class="col-md-6"><label class="form-label">Urgency *</label>{{ form.urgency }}{{ form.urgency.errors }}</div>
+<div class="col-12"><label class="form-label">What food support is needed? *</label>{{ form.food_needed }}{{ form.food_needed.errors }}</div>
+<div class="col-12"><label class="form-label">Live photo evidence *</label><div class="border rounded-3 p-3"><video id="camera-preview" class="w-100 rounded" autoplay playsinline style="max-height:320px;background:#111;display:none"></video><canvas id="photo-canvas" style="display:none"></canvas><img id="photo-preview" class="w-100 rounded mt-2" style="max-height:320px;object-fit:contain;display:none" alt="Captured evidence preview"><div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn btn-outline-success" id="start-camera">Open camera</button><button type="button" class="btn btn-success" id="capture-photo" disabled>Capture photo</button><button type="button" class="btn btn-outline-secondary" id="retake-photo" style="display:none">Retake</button></div>{{ form.evidence_photo }}{{ form.evidence_photo.errors }}<div class="help mt-2">Take a new photo using your device camera. Gallery uploads are not provided in this form. Camera access requires permission and a secure HTTPS connection (or localhost).</div><div id="camera-error" class="text-danger small mt-2"></div></div></div>
+</div>
+<div class="alert alert-info mt-4 mb-3 small">Volunteers review the photo, visit the location and verify the situation in person. Avoid capturing identifiable faces; photograph the general situation only.</div>
+<div class="d-flex flex-column flex-sm-row gap-2"><button class="btn btn-success btn-lg px-4" type="submit">Submit hunger report</button><a href="/" class="btn btn-outline-secondary btn-lg">Cancel</a></div>
+</form></div></main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  const mapElement = document.getElementById('report-map');
+  const mapError = document.getElementById('map-load-error');
+  if (!mapElement || typeof L === 'undefined') {
+    if (mapError) mapError.classList.remove('d-none');
+    return;
+  }
+
+  const map = L.map(mapElement, { scrollWheelZoom: true }).setView([20.5937, 78.9629], 5);
+  const tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, Garmin, FAO, NOAA, USGS, OpenStreetMap contributors, and the GIS User Community',
+    maxZoom: 19
+  }).addTo(map);
+
+  tiles.on('tileerror', function () {
+    if (mapError) mapError.classList.remove('d-none');
+  });
+  tiles.on('load', function () {
+    if (mapError) mapError.classList.add('d-none');
+  });
+  // Helps Leaflet calculate the correct size after the page/layout is painted.
+  window.addEventListener('load', function () {
+    setTimeout(function () { map.invalidateSize(true); }, 250);
+  });
+  window.addEventListener('resize', function () { map.invalidateSize(); });
+let marker=null;
+const lat=document.getElementById('id_latitude'),lng=document.getElementById('id_longitude'),status=document.getElementById('coordinate-status');
+function setPin(e){if(marker)map.removeLayer(marker);marker=L.marker(e.latlng).addTo(map);lat.value=e.latlng.lat.toFixed(6);lng.value=e.latlng.lng.toFixed(6);status.textContent='Approximate map pin selected.'}
+map.on('click',setPin);
+document.getElementById('clear-pin').addEventListener('click',()=>{if(marker)map.removeLayer(marker);marker=null;lat.value='';lng.value='';status.textContent='No map pin selected. The written location is still required.'});
+})(); 
+</script>
+<script>
+(function(){const video=document.getElementById('camera-preview'),canvas=document.getElementById('photo-canvas'),preview=document.getElementById('photo-preview'),fileInput=document.getElementById('id_evidence_photo'),start=document.getElementById('start-camera'),capture=document.getElementById('capture-photo'),retake=document.getElementById('retake-photo'),error=document.getElementById('camera-error');let stream=null;
+if(fileInput){fileInput.style.display='none';}
+document.querySelector('form').addEventListener('submit',e=>{if(!fileInput.files||!fileInput.files.length){e.preventDefault();error.textContent='Please open the camera and capture a photo before submitting.';}});
+start.addEventListener('click',async()=>{try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Camera access is unavailable. Open this page over HTTPS or localhost.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=stream;video.style.display='block';preview.style.display='none';capture.disabled=false;error.textContent='';}catch(e){error.textContent=e.message||'Could not open camera. Check browser permission.';}});
+capture.addEventListener('click',()=>{if(!stream)return;canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext('2d').drawImage(video,0,0);canvas.toBlob(blob=>{if(!blob){error.textContent='Could not capture photo. Please try again.';return;}const file=new File([blob],'hunger-evidence.jpg',{type:'image/jpeg'});const transfer=new DataTransfer();transfer.items.add(file);fileInput.files=transfer.files;preview.src=URL.createObjectURL(blob);preview.style.display='block';video.style.display='none';capture.disabled=true;retake.style.display='inline-block';if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}},'image/jpeg',0.88);});
+retake.addEventListener('click',()=>{preview.style.display='none';fileInput.value='';retake.style.display='none';start.click();});window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});})();
+</script>
+<footer class="site-footer"><strong>Food Waste Distribution System</strong><br>Reducing food waste. Supporting communities. Saving lives.</footer>
+<script>
+document.addEventListener('submit',function(e){if(e.defaultPrevented)return;var f=e.target;if(!f||!f.method||f.method.toLowerCase()!=='post')return;var b=f.querySelector('button[type=submit],button:not([type])');if(!b)return;setTimeout(function(){b.dataset.h=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Please wait…';},0)});
+window.addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('button[data-h]').forEach(function(b){b.disabled=false;b.innerHTML=b.dataset.h})});
+</script>
+</body></html>

@@ -1,0 +1,5 @@
+Django==4.2.30
+mysqlclient>=2.2,<3
+qrcode[pil]>=7.4,<9 #python -m pip install "qrcode[pil]"
+
+Pillow>=10,<13

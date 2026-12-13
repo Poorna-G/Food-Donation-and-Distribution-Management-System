@@ -1,0 +1,56 @@
+{% if volunteer_gps_active %}
+<form id="volunteer-gps-csrf" class="d-none">{% csrf_token %}</form>
+<div id="volunteer-gps-indicator" class="position-fixed bottom-0 end-0 m-3 px-3 py-2 bg-dark text-white rounded-pill small shadow" style="z-index:1080;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px))!important" role="status" aria-live="polite">GPS: starting…</div>
+<script>
+(() => {
+  const availabilityStatus = document.getElementById('gps-status');
+  const indicator = document.getElementById('volunteer-gps-indicator');
+  const statusEl = availabilityStatus || indicator;
+  if (availabilityStatus && indicator) indicator.remove();
+  const csrfToken = document.querySelector('#volunteer-gps-csrf input[name="csrfmiddlewaretoken"]')?.value || '';
+  const endpoint = "{% url 'update_volunteer_location' %}";
+  let lastPosition = null;
+  let sending = false;
+  function mark(ok) {
+    if (availabilityStatus) { statusEl.classList.remove('text-secondary'); statusEl.classList.toggle('text-success', ok); statusEl.classList.toggle('text-danger', !ok); }
+    else { statusEl.classList.toggle('bg-dark', ok); statusEl.classList.toggle('bg-danger', !ok); }
+  }
+
+  async function sendPosition(position) {
+    if (sending || !position) return;
+    sending = true;
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', credentials: 'same-origin',
+        headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrfToken},
+        body: JSON.stringify({latitude: position.coords.latitude, longitude: position.coords.longitude})
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || 'GPS update failed');
+      statusEl.textContent = 'GPS active · location shared';
+      mark(true);
+    } catch (error) {
+      statusEl.textContent = error.message || 'GPS update failed';
+      mark(false);
+    } finally {
+      sending = false;
+    }
+  }
+
+  if (!navigator.geolocation) {
+    statusEl.textContent = 'GPS unavailable in this browser';
+    return;
+  }
+  navigator.geolocation.watchPosition(position => {
+    lastPosition = position;
+    sendPosition(position);
+  }, error => {
+    const text = error.code === 1 ? 'GPS permission denied' : 'GPS location unavailable';
+    statusEl.textContent = text;
+    mark(false);
+  }, {enableHighAccuracy: true, maximumAge: 30000, timeout: 20000});
+
+  window.setInterval(() => { if (lastPosition) sendPosition(lastPosition); }, 120000);
+})();
+</script>
+{% endif %}
